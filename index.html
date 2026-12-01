@@ -79,6 +79,28 @@
     .card h3 { font-size: 1.05rem; }
     .symlink { font-family: monospace; font-size: 0.8rem; color: var(--accent); }
     .card p { font-size: 0.88rem; color: var(--muted); }
+    .pill-live {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .pill-staged {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(156, 163, 175, 0.08);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      width: fit-content;
+    }
     .tag {
       font-size: 0.72rem; font-family: monospace; padding: 0.2rem 0.5rem;
       border-radius: 6px; border: 1px solid var(--border); color: var(--muted);
@@ -139,7 +161,7 @@
             <div class="symlink">→ status.longbrakelabs.com</div>
           </div>
           <p>Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.</p>
-          <img src="https://status.longbrakelabs.com/api/badge?id=jellyfin_monitor" alt="Status Badge" style="height:20px; width:fit-content;" />
+          <span class="pill-live">● Edge Telemetry &amp; D1 Active</span>
         </a>
 
         <a class="card" href="https://jellyfin.longbrakelabs.com" target="_blank">
@@ -151,7 +173,7 @@
             <div class="symlink">→ jellyfin.longbrakelabs.com</div>
           </div>
           <p>Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).</p>
-          <img src="https://status.longbrakelabs.com/api/badge?id=jellyfin_monitor&type=uptime" alt="Jellyfin Uptime" style="height:20px; width:fit-content;" />
+          <span class="pill-staged">○ Awaiting Phase 3 Compute Node</span>
         </a>
 
         <a class="card" href="https://invite.longbrakelabs.com" target="_blank">
@@ -163,4 +185,75 @@
             <div class="symlink">→ invite.longbrakelabs.com</div>
           </div>
           <p>Automated user onboarding and access provisioning for friends and family.</p>
-          <img src="https://status.longbrakelabs.com/api/badge?id=invite_monitor" alt="Invite Status
+          <span class="pill-staged">○ Awaiting Phase 3 Compute Node</span>
+        </a>
+
+        <a class="card" href="https://requests.longbrakelabs.com" target="_blank">
+          <div>
+            <div class="card-top">
+              <h3>Media Requests</h3>
+              <span class="tag staged">RACK STAGED</span>
+            </div>
+            <div class="symlink">→ requests.longbrakelabs.com</div>
+          </div>
+          <p>Self-service media request portal tied into automated library indexing workflows.</p>
+          <span class="pill-staged">○ Awaiting Phase 3 Compute Node</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">37U Homelab Build Tracker</div>
+      <div class="tracker-list">
+        <div class="tracker-item">
+          <div>
+            <strong>Phase 0 — Domain, Cloudflare Edge WAF &amp; Status Telemetry</strong>
+            <span>Registered longbrakelabs.com, deployed UptimeFlare + Discord alerts, locked down /api/* with WAF &amp; rate limiting.</span>
+          </div>
+          <span class="tag live">COMPLETE</span>
+        </div>
+        <div class="tracker-item">
+          <div>
+            <strong>Phase 1 — Structured Cabling &amp; 5 Gbps Fiber Drop</strong>
+            <span>Crawlspace Cat6 trunks with J-hooks, directional labeling, and PVC conduit drop for symmetrical NKTelco fiber.</span>
+          </div>
+          <span class="tag staged">NEXT UP</span>
+        </div>
+        <div class="tracker-item">
+          <div>
+            <strong>Phase 2 — Core Switching &amp; Omada Multi-VLAN Fabric</strong>
+            <span>37U rack assembly, TP-Link ER8411 10G router, OC300 controller, SG3428X-M2 2.5G/10G switch, and PPSK Wi-Fi isolation.</span>
+          </div>
+          <span class="tag">PLANNED</span>
+        </div>
+        <div class="tracker-item">
+          <div>
+            <strong>Phase 3 — 4U Proxmox Node, Pi 5 Cluster &amp; Co-Lo Bay</strong>
+            <span>Core Ultra 7 265K virtualization host, 5-node PoE Raspberry Pi 5 cluster, Home Assistant Green, and 4U co-location slot.</span>
+          </div>
+          <span class="tag">PLANNED</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Build Log &amp; Updates</div>
+      <article class="post">
+        <div class="post-meta">2026-12-01 • INFRASTRUCTURE &amp; EDGE SECURITY</div>
+        <h3>Status Page, Discord Webhook Pipeline &amp; Cloudflare WAF Live</h3>
+        <p>Deployed UptimeFlare on Cloudflare Workers and D1 at status.longbrakelabs.com with encrypted GitHub Actions secret injection for Discord embed alerts, plus custom WAF challenges and API rate limiting—all running at $0/month before rack hardware arrives.</p>
+      </article>
+      <article class="post">
+        <div class="post-meta">2026-11-30 • ARCHITECTURE</div>
+        <h3>37U Rack &amp; Multi-VLAN Network Blueprint Finalized</h3>
+        <p>Mapped out directional cable labeling, crawlspace Cat6 runs, 10G core routing, and isolated VLANs for servers, cameras/Frigate NVR, IoT, and guest traffic.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 LongbrakeLabs</span>
+      <span>Hosted on Cloudflare Workers</span>
+    </footer>
+  </div>
+</body>
+</html>

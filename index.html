@@ -1,1251 +1,367 @@
+// LongbrakeLabs — Homelab, Infrastructure & Build Log 
+// Commit Update 0.0.01 -Starting New Tracker
+//LastUpdate: 2026-12-01 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LongbrakeLabs — Homelab, Infrastructure &amp; Build Log</title>
-  <meta name="description" content="Self-Hosted Infrastructure, 37U Rack Roadmap & Devlog for LongbrakeLabs." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <meta name="description" content="Self-hosted infrastructure, 37U rack roadmap, and devlog for LongbrakeLabs.">
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #13151a;
-      --surface-alt: #171a21;
-      --border: #232730;
-      --border-strong: #323846;
-      --text: #ededef;
-      --muted: #8b919e;
-      --dim: #5c6270;
+      color-scheme: dark;
+      --bg: #111214;
+      --surface: #17191c;
+      --border: #282b30;
+      --border-strong: #383c44;
+      --text: #e6e7e9;
+      --muted: #8e939e;
       --accent: #ea580c;
-      --live: #10b981;
-      --staged: #d97706;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ok: #10b981;
+      --warn: #d97706;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg);
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    .mono {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .container {
-      max-width: 960px;
+    main, header, footer {
+      max-width: 78ch;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4.5rem;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88em;
     }
 
     /* Masthead */
     header {
-      padding-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.25rem;
+      align-items: baseline;
+      gap: 1rem;
     }
 
-    .identity {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-    }
-
-    .mark {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    header h1 span {
       color: var(--accent);
-      letter-spacing: -0.03em;
-      flex-shrink: 0;
-      margin-top: 2px;
+      margin-right: 0.45rem;
     }
 
-    h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      color: var(--text);
-    }
-
-    .subtitle {
+    header p {
+      margin: 0.25rem 0 0;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.25rem;
+      font-size: 0.92rem;
     }
 
-    .top-links {
+    nav {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 1.1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
     }
 
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.75rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      text-decoration: none;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
-    }
-
-    .nav-link:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-alt);
-    }
-
-    .nav-link.primary {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .nav-link.primary:hover {
-      background: rgba(234, 88, 12, 0.12);
-    }
-
-    /* Section Headers */
+    /* Sections */
     section {
-      margin-top: 3rem;
+      margin-top: 2.75rem;
     }
 
-    .section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: 0.75rem;
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font: 600 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
     }
 
-    .section-label span {
+    h2 span {
       color: var(--accent);
       margin-right: 0.4rem;
     }
 
-    /* Filter Tabs */
-    .filter-tabs {
-      display: inline-flex;
-      gap: 0.25rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-    }
-
-    .filter-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: inherit;
-    }
-
-    .filter-tab:hover {
-      color: var(--text);
-    }
-
-    .filter-tab.active {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border-strong);
-    }
-
-    /* Section 01: Endpoints Grid */
-    .endpoints-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 700px) {
-      .endpoints-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .endpoint-card {
-      background: var(--surface);
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1.05rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .endpoint-card.hidden {
-      display: none;
-    }
-
-    .endpoint-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .endpoint-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .endpoint-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .endpoint-title:hover {
-      color: var(--accent);
-    }
-
-    .endpoint-url-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.2rem;
-    }
-
-    .endpoint-url {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .endpoint-url:hover {
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      padding: 0.1rem 0.4rem;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface-alt);
-    }
-
-    .status-tag {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.15rem 0.45rem;
-      border-radius: 3px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .status-tag.live {
-      color: var(--live);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.06);
-    }
-
-    .status-tag.staged {
-      color: var(--staged);
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      background: rgba(217, 119, 6, 0.06);
-    }
-
-    .endpoint-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .endpoint-foot {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--dim);
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .endpoint-foot .ok {
-      color: var(--live);
-    }
-
-    /* Section 02: 37U Rack Build Phases */
-    .phase-table {
-      border: 1px solid var(--border);
-      border-radius: 5px;
       background: var(--surface);
-      overflow: hidden;
     }
 
-    .phase-row {
-      display: grid;
-      grid-template-columns: 84px 1fr auto;
-      gap: 1rem;
-      align-items: start;
-      padding: 1rem 1.15rem;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
       border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
-    .phase-row:last-child {
+    tr:last-child th,
+    tr:last-child td {
       border-bottom: none;
     }
 
-    @media (max-width: 640px) {
-      .phase-row {
-        grid-template-columns: 1fr;
-        gap: 0.4rem;
-      }
-    }
-
-    .phase-id {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      padding-top: 2px;
-    }
-
-    .phase-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .phase-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .phase-state {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.15rem 0.45rem;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      white-space: nowrap;
-      width: fit-content;
-    }
-
-    .phase-state.done {
-      color: var(--live);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .phase-state.next {
-      color: var(--accent);
-      border-color: rgba(234, 88, 12, 0.45);
-    }
-
-    /* Rack Elevation Toggle & Container */
-    .rack-toggle-btn {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .rack-toggle-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .rack-panel {
-      margin-top: 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--surface);
-      padding: 1.15rem;
-    }
-
-    .rack-panel.hidden {
-      display: none;
-    }
-
-    .spec-readout {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      padding: 0.6rem 0.85rem;
-      margin-bottom: 1rem;
-      color: var(--text);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .spec-readout .u-badge {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .spec-readout .zone-badge {
-      color: var(--muted);
-    }
-
-    .rack-chassis-wrap {
-      overflow-x: auto;
-    }
-
-    .rack-chassis {
-      min-width: 560px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      border-radius: 4px;
-      padding: 0.75rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-    }
-
-    .rack-zone-group {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .rack-zone-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .zone-label {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      text-align: right;
-      padding-right: 0.65rem;
-      border-right: 2px solid var(--border-strong);
-      font-size: 0.7rem;
-      font-weight: 600;
+    th {
+      font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      line-height: 1.25;
+      background: #141619;
     }
 
-    .zone-label.z-network { border-right-color: #3b82f6; color: #93c5fd; }
-    .zone-label.z-video { border-right-color: #10b981; color: #6ee7b7; }
-    .zone-label.z-open { border-right-color: #6b7280; color: #9ca3af; }
-    .zone-label.z-jacob { border-right-color: #10b981; color: #6ee7b7; }
-    .zone-label.z-server { border-right-color: #ea580c; color: #fdba74; }
-    .zone-label.z-jbod { border-right-color: #8b5cf6; color: #c4b5fd; }
-    .zone-label.z-power { border-right-color: #d97706; color: #fcd34d; }
-
-    .zone-slots {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    .state {
+      display: inline-block;
+      font: 600 0.74rem/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
     }
 
-    .rack-slot {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 0.5rem;
-      align-items: stretch;
+    .state-live {
+      color: var(--ok);
     }
 
-    .slot-num {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      color: var(--dim);
-      font-size: 0.72rem;
+    .state-staged {
+      color: var(--warn);
     }
 
-    .slot-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 0.35rem 0.65rem;
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
+    .state-next {
+      color: var(--accent);
     }
 
-    .slot-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-alt);
-    }
-
-    .slot-btn.selected {
-      border-color: var(--accent);
-      background: rgba(234, 88, 12, 0.08);
-    }
-
-    .slot-btn.multi-4u {
-      padding-top: 0.9rem;
-      padding-bottom: 0.9rem;
-    }
-
-    .slot-btn.multi-5u {
-      padding-top: 1.05rem;
-      padding-bottom: 1.05rem;
-    }
-
-    .slot-btn.empty {
-      background: transparent;
-      border-style: dashed;
+    .state-planned {
       color: var(--muted);
     }
 
-    .slot-u-size {
-      color: var(--dim);
-      font-size: 0.68rem;
-      flex-shrink: 0;
+    .desc-muted {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 0.2rem;
     }
 
-    /* Section 03: Editorial Changelog */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .log-entry {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1.25rem;
-      padding: 1.25rem 0;
+    /* Devlog */
+    article {
+      padding: 1.15rem 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .log-entry:first-child {
-      padding-top: 0.25rem;
-    }
-
-    @media (max-width: 640px) {
-      .log-entry {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-      }
-    }
-
-    .log-date {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
+    article:first-of-type {
       padding-top: 0.15rem;
     }
 
-    .log-category {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    article header {
+      display: block;
+      padding: 0;
+      border: none;
+    }
+
+    .post-meta {
+      font: 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
       margin-bottom: 0.25rem;
     }
 
-    .log-title {
+    .post-meta span {
+      color: var(--accent);
+    }
+
+    article h3 {
+      margin: 0 0 0.45rem;
       font-size: 1.02rem;
       font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
     }
 
-    .log-body {
-      font-size: 0.9rem;
+    article p {
+      margin: 0;
       color: var(--muted);
-      line-height: 1.62;
+      font-size: 0.92rem;
     }
 
-    /* Minimal Footer */
+    /* Footer */
     footer {
-      margin-top: 3.5rem;
-      padding-top: 1.25rem;
+      margin-top: 3rem;
+      padding-top: 1.15rem;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--dim);
-    }
-
-    /* Minimal Status Toast */
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      padding: 0.55rem 0.85rem;
-      border-radius: 4px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-      z-index: 50;
-    }
-
-    .toast.visible {
-      opacity: 1;
+      font: 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header>
+    <div>
+      <h1><span>//</span>LongbrakeLabs</h1>
+      <p>Self-Hosted Infrastructure, 37U Rack Roadmap &amp; Devlog</p>
+    </div>
+    <nav aria-label="Primary">
+      <a href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">status.longbrakelabs.com</a>
+      <a href="https://github.com/LongbrakeLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:admin@longbrakelabs.com">admin@longbrakelabs.com</a>
+    </nav>
+  </header>
 
-  <div class="container">
-    <!-- Top Masthead -->
-    <header>
-      <div class="identity">
-        <div class="mark" aria-hidden="true">LL</div>
-        <div>
-          <h1>longbrakelabs.com</h1>
-          <p class="subtitle">Self-Hosted Infrastructure, 37U Rack Roadmap &amp; Devlog</p>
-        </div>
-      </div>
-
-      <nav class="top-links" aria-label="Primary links">
-        <a class="nav-link primary" href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">
-          status.longbrakelabs.com ↗
-        </a>
-        <a class="nav-link" href="https://github.com/LongbrakeLabs" target="_blank" rel="noopener noreferrer">
-          GitHub ↗
-        </a>
-        <a class="nav-link" href="mailto:admin@longbrakelabs.com">
-          admin@longbrakelabs.com
-        </a>
-      </nav>
-    </header>
-
-    <!-- Section 01: Endpoints & Services -->
-    <section id="endpoints">
-      <div class="section-bar">
-        <h2 class="section-label"><span>01</span>Endpoints &amp; Services</h2>
-        <div class="filter-tabs" role="group" aria-label="Filter endpoints by status">
-          <button type="button" class="filter-tab active" data-filter="all">All (4)</button>
-          <button type="button" class="filter-tab" data-filter="live">Live (1)</button>
-          <button type="button" class="filter-tab" data-filter="staged">Staged (3)</button>
-        </div>
-      </div>
-
-      <div class="endpoints-grid" id="endpoints-grid">
-        <!-- UptimeFlare Status -->
-        <article class="endpoint-card" data-status="live">
-          <div>
-            <div class="endpoint-head">
-              <div>
-                <a class="endpoint-title" href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">
-                  UptimeFlare Status
-                </a>
-                <div class="endpoint-url-row">
-                  <a class="endpoint-url" href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">
-                    status.longbrakelabs.com
-                  </a>
-                  <button type="button" class="copy-btn" data-copy="https://status.longbrakelabs.com" aria-label="Copy status.longbrakelabs.com URL">[copy]</button>
-                </div>
-              </div>
-              <span class="status-tag live">[LIVE]</span>
-            </div>
-            <p class="endpoint-desc" style="margin-top: 0.65rem;">
-              Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.
-            </p>
-          </div>
-          <div class="endpoint-foot">
-            <span class="ok">Edge Telemetry &amp; D1 Active</span>
-            <span>Cloudflare Workers</span>
-          </div>
-        </article>
-
-        <!-- Jellyfin Media Server -->
-        <article class="endpoint-card" data-status="staged">
-          <div>
-            <div class="endpoint-head">
-              <div>
-                <a class="endpoint-title staged-link" href="https://jellyfin.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Jellyfin Media Server">
-                  Jellyfin Media Server
-                </a>
-                <div class="endpoint-url-row">
-                  <a class="endpoint-url staged-link" href="https://jellyfin.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Jellyfin Media Server">
-                    jellyfin.longbrakelabs.com
-                  </a>
-                  <button type="button" class="copy-btn" data-copy="https://jellyfin.longbrakelabs.com" aria-label="Copy jellyfin.longbrakelabs.com URL">[copy]</button>
-                </div>
-              </div>
-              <span class="status-tag staged">[STAGED]</span>
-            </div>
-            <p class="endpoint-desc" style="margin-top: 0.65rem;">
-              Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).
-            </p>
-          </div>
-          <div class="endpoint-foot">
-            <span>Awaiting Phase 3 Compute Node</span>
-            <span>DNS Reserved</span>
-          </div>
-        </article>
-
-        <!-- Invite Portal -->
-        <article class="endpoint-card" data-status="staged">
-          <div>
-            <div class="endpoint-head">
-              <div>
-                <a class="endpoint-title staged-link" href="https://invite.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Invite Portal">
-                  Invite Portal
-                </a>
-                <div class="endpoint-url-row">
-                  <a class="endpoint-url staged-link" href="https://invite.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Invite Portal">
-                    invite.longbrakelabs.com
-                  </a>
-                  <button type="button" class="copy-btn" data-copy="https://invite.longbrakelabs.com" aria-label="Copy invite.longbrakelabs.com URL">[copy]</button>
-                </div>
-              </div>
-              <span class="status-tag staged">[STAGED]</span>
-            </div>
-            <p class="endpoint-desc" style="margin-top: 0.65rem;">
-              Automated user onboarding and access provisioning for friends and family.
-            </p>
-          </div>
-          <div class="endpoint-foot">
-            <span>Awaiting Phase 3 Compute Node</span>
-            <span>DNS Reserved</span>
-          </div>
-        </article>
-
-        <!-- Media Requests -->
-        <article class="endpoint-card" data-status="staged">
-          <div>
-            <div class="endpoint-head">
-              <div>
-                <a class="endpoint-title staged-link" href="https://requests.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Media Requests">
-                  Media Requests
-                </a>
-                <div class="endpoint-url-row">
-                  <a class="endpoint-url staged-link" href="https://requests.longbrakelabs.com" target="_blank" rel="noopener noreferrer" data-service="Media Requests">
-                    requests.longbrakelabs.com
-                  </a>
-                  <button type="button" class="copy-btn" data-copy="https://requests.longbrakelabs.com" aria-label="Copy requests.longbrakelabs.com URL">[copy]</button>
-                </div>
-              </div>
-              <span class="status-tag staged">[STAGED]</span>
-            </div>
-            <p class="endpoint-desc" style="margin-top: 0.65rem;">
-              Self-service media request portal tied into automated library indexing workflows.
-            </p>
-          </div>
-          <div class="endpoint-foot">
-            <span>Awaiting Phase 3 Compute Node</span>
-            <span>DNS Reserved</span>
-          </div>
-        </article>
+  <main>
+    <!-- 01. Services & Endpoints -->
+    <section aria-labelledby="sec-services">
+      <h2 id="sec-services"><span>01</span>Services &amp; Endpoints</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Endpoint</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UptimeFlare Status</strong></td>
+              <td class="mono"><a href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">status.longbrakelabs.com</a></td>
+              <td><span class="state state-live">LIVE</span></td>
+              <td>Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.</td>
+            </tr>
+            <tr>
+              <td><strong>Jellyfin Media Server</strong></td>
+              <td class="mono"><a href="https://jellyfin.longbrakelabs.com" target="_blank" rel="noopener noreferrer">jellyfin.longbrakelabs.com</a></td>
+              <td><span class="state state-staged">STAGED</span></td>
+              <td>Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).</td>
+            </tr>
+            <tr>
+              <td><strong>Invite Portal</strong></td>
+              <td class="mono"><a href="https://invite.longbrakelabs.com" target="_blank" rel="noopener noreferrer">invite.longbrakelabs.com</a></td>
+              <td><span class="state state-staged">STAGED</span></td>
+              <td>Automated user onboarding and access provisioning for friends and family.</td>
+            </tr>
+            <tr>
+              <td><strong>Media Requests</strong></td>
+              <td class="mono"><a href="https://requests.longbrakelabs.com" target="_blank" rel="noopener noreferrer">requests.longbrakelabs.com</a></td>
+              <td><span class="state state-staged">STAGED</span></td>
+              <td>Self-service media request portal tied into automated library indexing workflows.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Section 02: 37U Rack Build & Elevation -->
-    <section id="rack">
-      <div class="section-bar">
-        <h2 class="section-label"><span>02</span>37U Rack Build &amp; Elevation</h2>
-        <button type="button" id="toggle-rack-btn" class="rack-toggle-btn" aria-expanded="true" aria-controls="rack-panel">
-          Hide 37U Rack Elevation
-        </button>
-      </div>
-
-      <!-- 4-Row Build Phase Table -->
-      <div class="phase-table">
-        <div class="phase-row">
-          <div class="phase-id">PHASE 0</div>
-          <div>
-            <div class="phase-title">Domain, Cloudflare Edge WAF &amp; Status Telemetry</div>
-            <div class="phase-desc">Registered longbrakelabs.com, deployed UptimeFlare + Discord alerts, locked down /api/* with WAF &amp; rate limiting.</div>
-          </div>
-          <span class="phase-state done">[COMPLETE]</span>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-id">PHASE 1</div>
-          <div>
-            <div class="phase-title">Structured Cabling &amp; 5 Gbps Fiber Drop</div>
-            <div class="phase-desc">Crawlspace Cat6 trunks with J-hooks, directional labeling, and PVC conduit drop for symmetrical NKTelco fiber.</div>
-          </div>
-          <span class="phase-state next">[NEXT UP]</span>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-id">PHASE 2</div>
-          <div>
-            <div class="phase-title">Core Switching &amp; Omada Multi-VLAN Fabric</div>
-            <div class="phase-desc">37U rack assembly, TP-Link ER8411 10G router, OC300 controller, SG3428X-M2 2.5G/10G switch, and PPSK Wi-Fi isolation.</div>
-          </div>
-          <span class="phase-state">[PLANNED]</span>
-        </div>
-
-        <div class="phase-row">
-          <div class="phase-id">PHASE 3</div>
-          <div>
-            <div class="phase-title">4U Proxmox Node, Pi 5 Cluster &amp; Co-Lo Bay</div>
-            <div class="phase-desc">Core Ultra 7 265K virtualization host, 5-node PoE Raspberry Pi 5 cluster, Home Assistant Green, and 4U co-location slot.</div>
-          </div>
-          <span class="phase-state">[PLANNED]</span>
-        </div>
-      </div>
-
-      <!-- Interactive 37U Rack Elevation Diagram (U37 -> U01) -->
-      <div id="rack-panel" class="rack-panel">
-        <div class="spec-readout" id="spec-readout" aria-live="polite">
-          <span class="u-badge" id="spec-u">U35</span>
-          <span>·</span>
-          <span class="zone-badge" id="spec-zone">NETWORK</span>
-          <span>·</span>
-          <span id="spec-detail">TP-Link Omada ER8411 Router — 10G VPN gateway &amp; inter-VLAN core routing</span>
-        </div>
-
-        <div class="rack-chassis-wrap">
-          <div class="rack-chassis">
-            <!-- Zone: Cooling (U37) -->
-            <div class="rack-zone-group">
-              <div class="zone-label">Cooling</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U37</span>
-                  <button type="button" class="slot-btn" data-u="U37" data-zone="COOLING" data-detail="Top Exhaust / Cabinet Fan Panel — Active thermal exhaust at rack crown">
-                    <span>Top Exhaust / Cabinet Fan Panel</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: Network (U36 - U28) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-network">Network</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U36</span>
-                  <button type="button" class="slot-btn" data-u="U36" data-zone="NETWORK" data-detail="Fiber WAN Patch / Brush Pass-Through — NKTelco 5 Gbps fiber handoff into ER8411 WAN SFP+">
-                    <span>Fiber WAN Patch / Brush Pass-Through</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U35</span>
-                  <button type="button" class="slot-btn selected" data-u="U35" data-zone="NETWORK" data-detail="TP-Link Omada ER8411 Router — 10G VPN gateway &amp; inter-VLAN core routing">
-                    <span>TP-Link Omada ER8411 Router</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U34</span>
-                  <button type="button" class="slot-btn" data-u="U34" data-zone="NETWORK" data-detail="Keystone Patch Panel #1 (24-Port) — Upper Cat6 trunk terminations to SG3428X-M2 #1">
-                    <span>Keystone Patch Panel #1 (24-Port)</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U33</span>
-                  <button type="button" class="slot-btn" data-u="U33" data-zone="NETWORK" data-detail="TP-Link Omada SG3428X-M2 Switch — 24x 2.5G RJ45 + 4x 10G SFP+ primary distribution switch">
-                    <span>TP-Link Omada SG3428X-M2 Switch</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U32</span>
-                  <button type="button" class="slot-btn" data-u="U32" data-zone="NETWORK" data-detail="TP-Link Omada SG3428X-M2 Switch — Secondary 2.5G/10G switch for compute nodes &amp; Patch Panel #2">
-                    <span>TP-Link Omada SG3428X-M2 Switch</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U31</span>
-                  <button type="button" class="slot-btn" data-u="U31" data-zone="NETWORK" data-detail="Keystone Patch Panel #2 (24-Port) — Lower Cat6 &amp; AV control runs to SG3428X-M2 #2">
-                    <span>Keystone Patch Panel #2 (24-Port)</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U30</span>
-                  <button type="button" class="slot-btn" data-u="U30" data-zone="NETWORK" data-detail="GeeekPi 1U Raspberry Pi 5 Rack Mount — 5-node PoE Raspberry Pi 5 cluster">
-                    <span>GeeekPi 1U Raspberry Pi 5 Rack Mount</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U29</span>
-                  <button type="button" class="slot-btn" data-u="U29" data-zone="NETWORK" data-detail="TP-Link Omada OC300 Hardware Controller — SDN control plane for VLANs &amp; PPSK">
-                    <span>TP-Link Omada OC300 Hardware Controller</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U28</span>
-                  <button type="button" class="slot-btn" data-u="U28" data-zone="NETWORK" data-detail="Blanking / Brush Management Panel — Patch cord routing &amp; airflow separation">
-                    <span>Blanking / Brush Management Panel</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: Video Gear (U27 - U25) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-video">Video Gear</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U27</span>
-                  <button type="button" class="slot-btn" data-u="U27" data-zone="VIDEO GEAR" data-detail="OREI 8x8 HDMI Matrix Switcher Extender — 4K HDMI over HDBaseT/Cat6 matrix">
-                    <span>OREI 8x8 HDMI Matrix Switcher Extender</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U26</span>
-                  <button type="button" class="slot-btn" data-u="U26" data-zone="VIDEO GEAR" data-detail="1U Vented Cantilever Shelf — OREI UHD-EX230A-K Receiver &amp; AV gear">
-                    <span>1U Vented Cantilever Shelf (OREI UHD-EX230A-K Receiver &amp; AV gear)</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U25</span>
-                  <button type="button" class="slot-btn" data-u="U25" data-zone="VIDEO GEAR" data-detail="Brush Pass-Through Panel — HDMI &amp; HDBaseT Cat6 trunk entry">
-                    <span>Brush Pass-Through Panel</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: Open Space (U24 - U23) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-open">Open Space</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U24</span>
-                  <button type="button" class="slot-btn empty" data-u="U24" data-zone="OPEN SPACE" data-detail="Open Expansion Space — Reserved 1U bay above co-location slot">
-                    <span>Open Expansion Space</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U23</span>
-                  <button type="button" class="slot-btn empty" data-u="U23" data-zone="OPEN SPACE" data-detail="Open Expansion Space — Reserved 1U bay above co-location slot">
-                    <span>Open Expansion Space</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: Jacob Server (U22 - U19 + U18 Spacer) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-jacob">Jacob Server</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U22–19</span>
-                  <button type="button" class="slot-btn multi-4u" data-u="U22–U19" data-zone="JACOB SERVER" data-detail="Jacob's Co-Located 4U Server — Dedicated 4U co-location bay on isolated VLAN">
-                    <span>Jacob's Co-Located 4U Server</span>
-                    <span class="slot-u-size">4U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U18</span>
-                  <button type="button" class="slot-btn" data-u="U18" data-zone="SPACER" data-detail="Blanking Panel / Airflow Spacer — Thermal isolation between 4U chassis">
-                    <span>Blanking Panel / Airflow Spacer</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: 4U Server (U17 - U14 + U13 KVM) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-server">4U Server</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U17–14</span>
-                  <button type="button" class="slot-btn multi-4u" data-u="U17–U14" data-zone="4U SERVER" data-detail="Main AI Proxmox Server — SilverStone RM44 (Core Ultra 7 265K + Intel Arc A380)">
-                    <span>Main AI Proxmox Server — SilverStone RM44</span>
-                    <span class="slot-u-size">4U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U13</span>
-                  <button type="button" class="slot-btn" data-u="U13" data-zone="CONSOLE" data-detail="Sliding KVM Console / Monitor Tray — Local 1U fold-out display &amp; keyboard">
-                    <span>Sliding KVM Console / Monitor Tray</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: JBOD (U12 - U09) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-jbod">JBOD</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U12–09</span>
-                  <button type="button" class="slot-btn multi-4u" data-u="U12–U09" data-zone="JBOD" data-detail="Sectioned JBOD Storage Array — 4U direct-attached SAS disk shelf for media &amp; NVR">
-                    <span>Sectioned JBOD Storage Array</span>
-                    <span class="slot-u-size">4U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Zone: Power / UPS (U08 - U01) -->
-            <div class="rack-zone-group">
-              <div class="zone-label z-power">Power / UPS</div>
-              <div class="zone-slots">
-                <div class="rack-slot">
-                  <span class="slot-num">U08</span>
-                  <button type="button" class="slot-btn" data-u="U08" data-zone="POWER" data-detail="Horizontal Rack PDU — 1U metered rack power distribution unit">
-                    <span>Horizontal Rack PDU</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U07</span>
-                  <button type="button" class="slot-btn empty" data-u="U07" data-zone="EXPANSION" data-detail="Exp — Open Expansion Space above UPS battery units">
-                    <span>Exp (Open Expansion)</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U06</span>
-                  <button type="button" class="slot-btn empty" data-u="U06" data-zone="EXPANSION" data-detail="Exp — Open Expansion Space above UPS battery units">
-                    <span>Exp (Open Expansion)</span>
-                    <span class="slot-u-size">1U</span>
-                  </button>
-                </div>
-                <div class="rack-slot">
-                  <span class="slot-num">U05–01</span>
-                  <button type="button" class="slot-btn multi-5u" data-u="U05–U01" data-zone="UPS" data-detail="UPS Battery Units (UPS) — Bottom-mounted rack battery backup &amp; extended runtime modules">
-                    <span>UPS Battery Units (UPS)</span>
-                    <span class="slot-u-size">5U</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- 02. Build Schedule / Roadmap -->
+    <section aria-labelledby="sec-roadmap">
+      <h2 id="sec-roadmap"><span>02</span>Build Schedule / Roadmap</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 6.5rem;">Phase</th>
+              <th>Scope &amp; Deliverables</th>
+              <th style="width: 7.5rem;">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Phase 0</td>
+              <td>
+                <strong>Domain, Cloudflare Edge WAF &amp; Status Telemetry</strong>
+                <span class="desc-muted">Registered longbrakelabs.com, deployed UptimeFlare + Discord alerts, locked down <code>/api/*</code> with WAF &amp; rate limiting.</span>
+              </td>
+              <td><span class="state state-live">COMPLETE</span></td>
+            </tr>
+            <tr>
+              <td class="mono">Phase 1</td>
+              <td>
+                <strong>Structured Cabling &amp; 5 Gbps Fiber Drop</strong>
+                <span class="desc-muted">Crawlspace Cat6 trunks with J-hooks, directional labeling, and PVC conduit drop for symmetrical NKTelco fiber.</span>
+              </td>
+              <td><span class="state state-next">NEXT UP</span></td>
+            </tr>
+            <tr>
+              <td class="mono">Phase 2</td>
+              <td>
+                <strong>Core Switching &amp; Omada Multi-VLAN Fabric</strong>
+                <span class="desc-muted">37U rack assembly, TP-Link ER8411 10G router, OC300 controller, SG3428X-M2 2.5G/10G switch, and PPSK Wi-Fi isolation.</span>
+              </td>
+              <td><span class="state state-planned">PLANNED</span></td>
+            </tr>
+            <tr>
+              <td class="mono">Phase 3</td>
+              <td>
+                <strong>4U Proxmox Node, Pi 5 Cluster &amp; Co-Lo Bay</strong>
+                <span class="desc-muted">Core Ultra 7 265K virtualization host, 5-node PoE Raspberry Pi 5 cluster, Home Assistant Green, and 4U co-location slot.</span>
+              </td>
+              <td><span class="state state-planned">PLANNED</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Section 03: Build Log -->
-    <section id="build-log">
-      <div class="section-bar">
-        <h2 class="section-label"><span>03</span>Build Log</h2>
-      </div>
-            <div class="log-list">
-        <article class="log-entry">
-          <div class="log-date">2026-12-01</div>
-          <div>
-            <div class="log-category">Testing &amp; Testing</div>
-            <h3 class="log-title">If I see this it works</h3>
-            <p class="log-body">
-              Deployed UptimeFlare on Cloudflare Workers and D1 at status.longbrakelabs.com with encrypted GitHub Actions secret injection for Discord embed alerts, plus custom WAF challenges and API rate limiting—all running at $0/month before rack hardware arrives.
-            </p>
-          </div>
-        </article>
+    <!-- 03. Devlog & Updates -->
+    <section aria-labelledby="sec-devlog">
+      <h2 id="sec-devlog"><span>03</span>Devlog &amp; Updates</h2>
 
-      <div class="log-list">
-        <article class="log-entry">
-          <div class="log-date">2026-12-01</div>
-          <div>
-            <div class="log-category">Infrastructure &amp; Edge Security</div>
-            <h3 class="log-title">Status Page, Discord Webhook Pipeline &amp; Cloudflare WAF Live</h3>
-            <p class="log-body">
-              Deployed UptimeFlare on Cloudflare Workers and D1 at status.longbrakelabs.com with encrypted GitHub Actions secret injection for Discord embed alerts, plus custom WAF challenges and API rate limiting—all running at $0/month before rack hardware arrives.
-            </p>
-          </div>
-        </article>
+      <article>
+        <header>
+          <div class="post-meta"><time datetime="2026-12-01">2026-12-01</time> · <span>Infrastructure &amp; Edge Security</span></div>
+          <h3>Status Page, Discord Webhook Pipeline &amp; Cloudflare WAF Live</h3>
+        </header>
+        <p>Deployed UptimeFlare on Cloudflare Workers and D1 at <code>status.longbrakelabs.com</code> with encrypted GitHub Actions secret injection for Discord embed alerts, plus custom WAF challenges and API rate limiting—all running at $0/month before rack hardware arrives.</p>
+      </article>
 
-        <article class="log-entry">
-          <div class="log-date">2026-11-30</div>
-          <div>
-            <div class="log-category">Architecture</div>
-            <h3 class="log-title">37U Rack &amp; Multi-VLAN Network Blueprint Finalized</h3>
-            <p class="log-body">
-              Mapped out directional cable labeling, crawlspace Cat6 runs, 10G core routing, and isolated VLANs for servers, cameras/Frigate NVR, IoT, and guest traffic.
-            </p>
-          </div>
-        </article>
-      </div>
+      <article>
+        <header>
+          <div class="post-meta"><time datetime="2026-11-30">2026-11-30</time> · <span>Architecture</span></div>
+          <h3>37U Rack &amp; Multi-VLAN Network Blueprint Finalized</h3>
+        </header>
+        <p>Mapped out directional cable labeling, crawlspace Cat6 runs, 10G core routing, and isolated VLANs for servers, cameras/Frigate NVR, IoT, and guest traffic.</p>
+      </article>
     </section>
+  </main>
 
-    <!-- Minimal Footer -->
-    <footer>
-      <span>© 2026 LongbrakeLabs</span>
-      <span>Cloudflare Workers</span>
-    </footer>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const toast = document.getElementById('toast');
-      let toastTimeout = null;
-
-      function showToast(text) {
-        if (!toast) return;
-        toast.textContent = text;
-        toast.classList.add('visible');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('visible');
-        }, 2200);
-      }
-
-      // Copy URL buttons
-      document.querySelectorAll('.copy-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const url = btn.getAttribute('data-copy');
-          if (!url) return;
-
-          const input = document.createElement('textarea');
-          input.value = url;
-          input.style.position = 'fixed';
-          input.style.opacity = '0';
-          document.body.appendChild(input);
-          input.select();
-          try {
-            document.execCommand('copy');
-            showToast('Copied: ' + url.replace('https://', ''));
-          } catch (err) {
-            showToast('Copy failed');
-          }
-          document.body.removeChild(input);
-        });
-      });
-
-      // Endpoint status filters
-      const filterTabs = document.querySelectorAll('.filter-tab');
-      const cards = document.querySelectorAll('#endpoints-grid .endpoint-card');
-
-      filterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-filter');
-          filterTabs.forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
-
-          cards.forEach((card) => {
-            const status = card.getAttribute('data-status');
-            if (target === 'all' || status === target) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
-      });
-
-      // Staged service notice
-      document.querySelectorAll('.staged-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          const name = link.getAttribute('data-service') || 'Service';
-          showToast(name + ' is staged for Phase 3 hardware');
-        });
-      });
-
-      // Toggle 37U rack panel
-      const toggleRackBtn = document.getElementById('toggle-rack-btn');
-      const rackPanel = document.getElementById('rack-panel');
-
-      if (toggleRackBtn && rackPanel) {
-        toggleRackBtn.addEventListener('click', () => {
-          const isHidden = rackPanel.classList.toggle('hidden');
-          toggleRackBtn.setAttribute('aria-expanded', String(!isHidden));
-          toggleRackBtn.textContent = isHidden ? 'View 37U Rack Elevation' : 'Hide 37U Rack Elevation';
-        });
-      }
-
-      // Interactive rack slot selection
-      const specU = document.getElementById('spec-u');
-      const specZone = document.getElementById('spec-zone');
-      const specDetail = document.getElementById('spec-detail');
-      const slotBtns = document.querySelectorAll('.slot-btn');
-
-      slotBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          slotBtns.forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          if (specU) specU.textContent = btn.getAttribute('data-u') || '';
-          if (specZone) specZone.textContent = btn.getAttribute('data-zone') || '';
-          if (specDetail) specDetail.textContent = btn.getAttribute('data-detail') || '';
-        });
-      });
-    });
-  </script>
+  <footer>
+    <span>&copy; 2026 LongbrakeLabs</span>
+    <span>Hosted on Cloudflare Workers</span>
+  </footer>
 </body>
 </html>

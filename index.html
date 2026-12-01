@@ -490,109 +490,352 @@
 
       <!-- Collapsible 37U Rack Elevation Visual Diagram -->
       <div id="rack-elevation-drawer" class="hidden mb-6 rounded-2xl border border-orange-500/30 bg-[#0c111b] p-4 sm:p-6 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
           <div>
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
               <span class="font-mono text-orange-400">[37U]</span> Physical Rack Elevation Blueprint
             </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Planned U-slot allocation across core networking, compute, IoT, and co-location bays.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Exact top-to-bottom U37–U01 elevation matching your Draw.io architecture. Click any unit to inspect uplinks &amp; notes.</p>
           </div>
-          <div class="flex items-center gap-3 font-mono text-[11px]">
-            <span class="inline-flex items-center gap-1.5 text-orange-400"><span class="h-2 w-2 rounded-sm bg-orange-500/40 border border-orange-500"></span>Network</span>
-            <span class="inline-flex items-center gap-1.5 text-sky-400"><span class="h-2 w-2 rounded-sm bg-sky-500/30 border border-sky-500"></span>Compute</span>
-            <span class="inline-flex items-center gap-1.5 text-purple-400"><span class="h-2 w-2 rounded-sm bg-purple-500/30 border border-purple-500"></span>Co-Lo / Power</span>
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-[10px]">
+            <span class="inline-flex items-center gap-1.5 text-sky-400"><span class="h-2 w-2 rounded-sm bg-sky-500/40 border border-sky-400"></span>Network</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="h-2 w-2 rounded-sm bg-emerald-500/30 border border-emerald-400"></span>Video / Co-Lo</span>
+            <span class="inline-flex items-center gap-1.5 text-blue-400"><span class="h-2 w-2 rounded-sm bg-blue-500/30 border border-blue-400"></span>4U Proxmox</span>
+            <span class="inline-flex items-center gap-1.5 text-rose-400"><span class="h-2 w-2 rounded-sm bg-rose-500/30 border border-rose-400"></span>Open / JBOD / UPS</span>
           </div>
         </div>
 
-        <!-- Rack Chassis Diagram -->
-        <div class="mx-auto max-w-2xl rounded-xl border-2 border-slate-700/80 bg-[#080b12] p-2.5 sm:p-3 font-mono text-xs">
-          <div class="space-y-1.5">
-            <!-- U37 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U37</span>
-              <div class="flex-1 rounded border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 flex items-center justify-between">
-                <span class="font-semibold text-orange-300">24-Port Keystone Patch Panel (Cat6 Trunks)</span>
-                <span class="text-[10px] text-orange-400/80">1U</span>
+        <!-- Interactive Slot Inspector Readout -->
+        <div id="rack-inspector" class="mb-4 rounded-xl border border-slate-800 bg-[#090d14]/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+          <div class="flex items-center gap-2">
+            <span id="inspector-u" class="rounded bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 text-[11px] font-bold text-orange-400">U37–U01</span>
+            <span id="inspector-title" class="font-semibold text-slate-200">Select any rack unit below to inspect hardware &amp; interconnect notes</span>
+          </div>
+          <span id="inspector-meta" class="text-[11px] text-slate-400">37U Total Capacity • Bracketed by Functional Zone</span>
+        </div>
+
+        <!-- Rack Chassis Diagram (U37 Top -> U01 Bottom) -->
+        <div class="mx-auto max-w-3xl rounded-xl border-2 border-slate-700/80 bg-[#080b12] p-2.5 sm:p-4 font-mono text-xs overflow-x-auto">
+          <div class="min-w-[520px] space-y-1.5">
+
+            <!-- TOP COOLING: U37 -->
+            <div class="flex items-stretch gap-2">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2 text-[10px] text-slate-500 uppercase tracking-wider">
+                Cooling
+              </div>
+              <div class="flex-1 flex items-center gap-2">
+                <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U37</span>
+                <button type="button" data-u="U37 (1U)" data-title="Top Exhaust / Cabinet Fan Panel" data-meta="Active thermal exhaust • Hot air extraction at rack crown"
+                        class="rack-unit-btn flex-1 text-left rounded border border-slate-700 bg-slate-800/60 hover:border-orange-500/60 px-3 py-1.5 flex items-center justify-between transition">
+                  <span class="text-slate-200 font-medium">Top Exhaust / Cabinet Fan Panel</span>
+                  <span class="text-[10px] text-slate-400">1U</span>
+                </button>
               </div>
             </div>
-            <!-- U36 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U36</span>
-              <div class="flex-1 rounded border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 flex items-center justify-between">
-                <span class="font-semibold text-orange-300">TP-Link Omada ER8411 — 10G Enterprise VPN Router</span>
-                <span class="text-[10px] text-orange-400/80">1U</span>
+
+            <!-- NETWORK ZONE (Blue Bracket): U36 - U28 -->
+            <div class="flex items-stretch gap-2">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-sky-400/80 relative">
+                <span class="text-[11px] font-bold text-sky-400 tracking-wide">Network</span>
               </div>
-            </div>
-            <!-- U35 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U35</span>
-              <div class="flex-1 rounded border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 flex items-center justify-between">
-                <span class="font-semibold text-orange-300">TP-Link Omada OC300 Hardware Controller</span>
-                <span class="text-[10px] text-orange-400/80">1U</span>
-              </div>
-            </div>
-            <!-- U34 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U34</span>
-              <div class="flex-1 rounded border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 flex items-center justify-between">
-                <span class="font-semibold text-orange-300">TP-Link SG3428X-M2 — 2.5G / 10G SFP+ Core Switch</span>
-                <span class="text-[10px] text-orange-400/80">1U</span>
-              </div>
-            </div>
-            <!-- U33 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U33</span>
-              <div class="flex-1 rounded border border-slate-700 bg-slate-800/50 px-3 py-1.5 flex items-center justify-between">
-                <span class="text-slate-300">1U Brush Cable Pass-Through + Home Assistant Green Shelf</span>
-                <span class="text-[10px] text-slate-500">1U</span>
-              </div>
-            </div>
-            <!-- U32 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U32</span>
-              <div class="flex-1 rounded border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 flex items-center justify-between">
-                <span class="font-semibold text-sky-300">5-Node PoE Raspberry Pi 5 Rackmount Cluster</span>
-                <span class="text-[10px] text-sky-400/80">1U</span>
-              </div>
-            </div>
-            <!-- U28-U31 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U28–31</span>
-              <div class="flex-1 rounded border border-sky-500/40 bg-sky-500/15 px-3 py-3.5 flex items-center justify-between">
-                <div>
-                  <div class="font-semibold text-sky-200">4U Proxmox Compute &amp; Media Node</div>
-                  <div class="text-[11px] text-sky-400/80 mt-0.5">Intel Core Ultra 7 265K • Intel Arc A380 • Jellyfin / Frigate NVR</div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U36 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U36</span>
+                  <button type="button" data-u="U36 (1U)" data-title="Fiber WAN Patch / Brush Pass-Through" data-meta="NKTelco 5 Gbps symmetrical fiber entry • Feeds ER8411 WAN SFP+"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/40 bg-sky-500/10 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-sky-200">Fiber WAN Patch / Brush Pass-Through</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
                 </div>
-                <span class="text-[10px] text-sky-400/80">4U</span>
-              </div>
-            </div>
-            <!-- U10-U27 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-600 shrink-0">U10–27</span>
-              <div class="flex-1 rounded border border-dashed border-slate-800 bg-slate-900/30 px-3 py-2 flex items-center justify-between text-slate-500">
-                <span>Future Expansion / NAS Storage &amp; Airflow Blanking Panels</span>
-                <span class="text-[10px]">18U</span>
-              </div>
-            </div>
-            <!-- U06-U09 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U06–09</span>
-              <div class="flex-1 rounded border border-purple-500/40 bg-purple-500/10 px-3 py-3 flex items-center justify-between">
-                <div>
-                  <div class="font-semibold text-purple-300">Dedicated Co-Location Bay</div>
-                  <div class="text-[11px] text-purple-400/80 mt-0.5">Isolated VLAN &amp; Power Metering Slot</div>
+                <!-- U35 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U35</span>
+                  <button type="button" data-u="U35 (1U)" data-title="TP-Link Omada ER8411 Router" data-meta="10G Enterprise VPN Gateway • Inter-VLAN routing & 10G SFP+ downlink to SG3428X-M2"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/45 bg-sky-500/15 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-sky-200">TP-Link Omada ER8411 Router</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
                 </div>
-                <span class="text-[10px] text-purple-400/80">4U</span>
+                <!-- U34 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U34</span>
+                  <button type="button" data-u="U34 (1U)" data-title="Keystone Patch Panel #1 (24-Port)" data-meta="Upper crawlspace Cat6 trunk terminations • Patches into SG3428X-M2 #1"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/35 bg-sky-500/10 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-sky-200">Keystone Patch Panel #1 (24-Port)</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U33 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U33</span>
+                  <button type="button" data-u="U33 (1U)" data-title="TP-Link Omada SG3428X-M2 Switch (#1)" data-meta="24x 2.5G RJ45 + 4x 10G SFP+ • Primary distribution switch"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/45 bg-sky-500/15 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-sky-200">TP-Link Omada SG3428X-M2 Switch</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U32 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U32</span>
+                  <button type="button" data-u="U32 (1U)" data-title="TP-Link Omada SG3428X-M2 Switch (#2)" data-meta="24x 2.5G RJ45 + 4x 10G SFP+ • Secondary switch for compute, Pi 5 cluster & Patch Panel #2"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/45 bg-sky-500/15 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-sky-200">TP-Link Omada SG3428X-M2 Switch</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U31 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U31</span>
+                  <button type="button" data-u="U31 (1U)" data-title="Keystone Patch Panel #2 (24-Port)" data-meta="Lower Cat6 & AV control runs • Patches into SG3428X-M2 #2 & HDMI Matrix"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/35 bg-sky-500/10 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-sky-200">Keystone Patch Panel #2 (24-Port)</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U30 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U30</span>
+                  <button type="button" data-u="U30 (1U)" data-title="GeeekPi 1U Raspberry Pi 5 Rack Mount" data-meta="5-node PoE Raspberry Pi 5 cluster • Microservices, DNS, & edge containers"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/40 bg-sky-500/12 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-sky-200">GeeekPi 1U Raspberry Pi 5 Rack Mount</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U29 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U29</span>
+                  <button type="button" data-u="U29 (1U)" data-title="TP-Link Omada OC300 Hardware Controller" data-meta="Centralized SDN management for ER8411, SG3428X-M2 switches, PPSK & VLANs"
+                          class="rack-unit-btn flex-1 text-left rounded border border-sky-500/40 bg-sky-500/10 hover:border-sky-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-sky-200">TP-Link Omada OC300 Hardware Controller</span>
+                    <span class="text-[10px] text-sky-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U28 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U28</span>
+                  <button type="button" data-u="U28 (1U)" data-title="Blanking / Brush Management Panel" data-meta="Clean patch cable routing & airflow separation below Network zone"
+                          class="rack-unit-btn flex-1 text-left rounded border border-slate-700 bg-slate-800/50 hover:border-sky-400/60 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-slate-300">Blanking / Brush Management Panel</span>
+                    <span class="text-[10px] text-slate-500">1U</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <!-- U01-U05 -->
-            <div class="flex items-center gap-2">
-              <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U01–05</span>
-              <div class="flex-1 rounded border border-slate-700 bg-slate-800/40 px-3 py-2 flex items-center justify-between">
-                <span class="text-slate-300">Rackmount PDU &amp; Dual-Conversion UPS Battery Backup</span>
-                <span class="text-[10px] text-slate-500">5U</span>
+
+            <!-- VIDEO GEAR ZONE (Green Bracket): U27 - U25 -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-emerald-400/80">
+                <span class="text-[11px] font-bold text-emerald-400 tracking-wide text-right">Video Gear</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U27 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U27</span>
+                  <button type="button" data-u="U27 (1U)" data-title="OREI 8x8 HDMI Matrix Switcher Extender" data-meta="Whole-home 4K HDMI over HDBaseT/Cat6 distribution matrix"
+                          class="rack-unit-btn flex-1 text-left rounded border border-emerald-500/40 bg-emerald-500/12 hover:border-emerald-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-emerald-200">OREI 8x8 HDMI Matrix Switcher Extender</span>
+                    <span class="text-[10px] text-emerald-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U26 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U26</span>
+                  <button type="button" data-u="U26 (1U)" data-title="1U Vented Cantilever Shelf (OREI UHD-EX230A-K Receiver & AV gear)" data-meta="Vented shelf housing HDBaseT receivers, IR/RS-232 bridges & AV accessories"
+                          class="rack-unit-btn flex-1 text-left rounded border border-emerald-500/35 bg-emerald-500/10 hover:border-emerald-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-emerald-200">1U Vented Cantilever Shelf (OREI UHD-EX230A-K &amp; AV gear)</span>
+                    <span class="text-[10px] text-emerald-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U25 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U25</span>
+                  <button type="button" data-u="U25 (1U)" data-title="Brush Pass-Through Panel" data-meta="HDMI & HDBaseT Cat6 trunk pass-through for Video Gear zone"
+                          class="rack-unit-btn flex-1 text-left rounded border border-slate-700 bg-slate-800/50 hover:border-emerald-400/60 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="text-slate-300">Brush Pass-Through Panel</span>
+                    <span class="text-[10px] text-slate-500">1U</span>
+                  </button>
+                </div>
               </div>
             </div>
+
+            <!-- OPEN SPACE ZONE (Coral/Pink Bracket): U24 - U23 -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-rose-400/80">
+                <span class="text-[11px] font-bold text-rose-300 tracking-wide text-right">Open Space</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U24 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-600 shrink-0">U24</span>
+                  <button type="button" data-u="U24 (1U)" data-title="Open Expansion Space" data-meta="Reserved 1U slot above co-location bay for future hardware or airflow"
+                          class="rack-unit-btn flex-1 text-left rounded border border-dashed border-rose-500/35 bg-rose-500/5 hover:border-rose-400 px-3 py-1.5 flex items-center justify-between text-slate-400 transition">
+                    <span>Open Expansion Space</span>
+                    <span class="text-[10px] text-rose-300/70">1U</span>
+                  </button>
+                </div>
+                <!-- U23 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-600 shrink-0">U23</span>
+                  <button type="button" data-u="U23 (1U)" data-title="Open Expansion Space" data-meta="Reserved 1U slot above co-location bay for future hardware or airflow"
+                          class="rack-unit-btn flex-1 text-left rounded border border-dashed border-rose-500/35 bg-rose-500/5 hover:border-rose-400 px-3 py-1.5 flex items-center justify-between text-slate-400 transition">
+                    <span>Open Expansion Space</span>
+                    <span class="text-[10px] text-rose-300/70">1U</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- JACOB SERVER ZONE (Green Bracket): U22 - U19 (4U) + U18 Blanking -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-emerald-400/80">
+                <span class="text-[11px] font-bold text-emerald-400 tracking-wide text-right leading-tight">Jacob<br/>Server</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U22-U19 (4U) -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U22–19</span>
+                  <button type="button" data-u="U22–U19 (4U)" data-title="Jacob's Co-Located 4U Server" data-meta="Dedicated 4U co-location chassis • Isolated Co-Lo VLAN & metered PDU outlet"
+                          class="rack-unit-btn flex-1 text-left rounded border border-emerald-500/45 bg-emerald-500/15 hover:border-emerald-400 px-3 py-4 flex items-center justify-between transition">
+                    <div>
+                      <div class="font-semibold text-emerald-200">Jacob's Co-Located 4U Server</div>
+                      <div class="text-[10px] text-emerald-400/80 mt-0.5">4U Co-Location Bay • Top (U22) → Bottom (U19) • Isolated VLAN</div>
+                    </div>
+                    <span class="text-[10px] text-emerald-400 font-semibold">4U</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- U18: Blanking Panel / Airflow Spacer -->
+            <div class="flex items-stretch gap-2">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2 text-[10px] text-slate-600">
+                Spacer
+              </div>
+              <div class="flex-1 flex items-center gap-2">
+                <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U18</span>
+                <button type="button" data-u="U18 (1U)" data-title="Blanking Panel / Airflow Spacer" data-meta="Thermal buffer separating Jacob's Co-Lo 4U server from Main 4U Proxmox host"
+                        class="rack-unit-btn flex-1 text-left rounded border border-slate-700 bg-slate-800/50 hover:border-slate-500 px-3 py-1.5 flex items-center justify-between transition">
+                  <span class="text-slate-300">Blanking Panel / Airflow Spacer</span>
+                  <span class="text-[10px] text-slate-500">1U</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4U SERVER ZONE (Blue Bracket): U17 - U14 (4U) + U13 KVM -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-blue-400/80">
+                <span class="text-[11px] font-bold text-blue-400 tracking-wide text-right leading-tight">4U<br/>Server</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U17-U14 (4U) -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U17–14</span>
+                  <button type="button" data-u="U17–U14 (4U)" data-title="Main 4U Proxmox Server — SilverStone RM44" data-meta="Intel Core Ultra 7 265K • Intel Arc A380 • Jellyfin 4K, Frigate NVR, Invite & Requests"
+                          class="rack-unit-btn flex-1 text-left rounded border border-blue-500/50 bg-blue-500/15 hover:border-blue-400 px-3 py-4 flex items-center justify-between transition">
+                    <div>
+                      <div class="font-semibold text-blue-200">Main 4U Proxmox Server — SilverStone RM44</div>
+                      <div class="text-[10px] text-blue-300/80 mt-0.5">Core Ultra 7 265K • Intel Arc A380 • Top (U17) → Bottom (U14)</div>
+                    </div>
+                    <span class="text-[10px] text-blue-300 font-semibold">4U</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- U13: Sliding KVM Console / Monitor Tray -->
+            <div class="flex items-stretch gap-2">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2 text-[10px] text-slate-500">
+                Console
+              </div>
+              <div class="flex-1 flex items-center gap-2">
+                <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U13</span>
+                <button type="button" data-u="U13 (1U)" data-title="Sliding KVM Console / Monitor Tray" data-meta="1U rackmount fold-out LCD display, keyboard & touchpad for local BIOS/Proxmox recovery"
+                        class="rack-unit-btn flex-1 text-left rounded border border-slate-700 bg-slate-800/60 hover:border-orange-500/60 px-3 py-1.5 flex items-center justify-between transition">
+                  <span class="text-slate-200">Sliding KVM Console / Monitor Tray</span>
+                  <span class="text-[10px] text-slate-400">1U</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- JBOD STORAGE ZONE (Coral/Pink Bracket): U12 - U09 (4U) -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-rose-400/80">
+                <span class="text-[11px] font-bold text-rose-300 tracking-wide">JBOD</span>
+              </div>
+              <div class="flex-1">
+                <!-- U12-U09 (4U) -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U12–09</span>
+                  <button type="button" data-u="U12–U09 (4U)" data-title="Sectioned JBOD Storage Array" data-meta="4U direct-attached bulk storage array linked via external SAS/HBA to SilverStone RM44"
+                          class="rack-unit-btn flex-1 text-left rounded border border-rose-500/45 bg-rose-500/12 hover:border-rose-400 px-3 py-4 flex items-center justify-between transition">
+                    <div>
+                      <div class="font-semibold text-rose-200">Sectioned JBOD Storage Array</div>
+                      <div class="text-[10px] text-rose-300/80 mt-0.5">4U Bulk Media &amp; NVR Disk Shelf • Top (U12) → Bottom (U09)</div>
+                    </div>
+                    <span class="text-[10px] text-rose-300 font-semibold">4U</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- POWER & BOTTOM EXPANSION: U08 - U01 -->
+            <div class="flex items-stretch gap-2 pt-1">
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-end pr-2.5 border-r-2 border-amber-400/70">
+                <span class="text-[11px] font-bold text-amber-400 tracking-wide text-right leading-tight">Power &amp;<br/>Reserve</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <!-- U08 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U08</span>
+                  <button type="button" data-u="U08 (1U)" data-title="Horizontal Rack PDU" data-meta="1U switched/metered rack power distribution unit feeding compute & network rails"
+                          class="rack-unit-btn flex-1 text-left rounded border border-amber-500/40 bg-amber-500/10 hover:border-amber-400 px-3 py-1.5 flex items-center justify-between transition">
+                    <span class="font-semibold text-amber-200">Horizontal Rack PDU</span>
+                    <span class="text-[10px] text-amber-400/80">1U</span>
+                  </button>
+                </div>
+                <!-- U07 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-600 shrink-0">U07</span>
+                  <button type="button" data-u="U07 (1U)" data-title="Open Expansion Space (Exp)" data-meta="Bottom expansion slot above UPS battery units"
+                          class="rack-unit-btn flex-1 text-left rounded border border-dashed border-slate-700 bg-slate-900/40 hover:border-slate-500 px-3 py-1.5 flex items-center justify-between text-slate-400 transition">
+                    <span>Exp — Open Expansion Space</span>
+                    <span class="text-[10px] text-slate-500">1U</span>
+                  </button>
+                </div>
+                <!-- U06 -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-600 shrink-0">U06</span>
+                  <button type="button" data-u="U06 (1U)" data-title="Open Expansion Space (Exp)" data-meta="Bottom expansion slot above UPS battery units"
+                          class="rack-unit-btn flex-1 text-left rounded border border-dashed border-slate-700 bg-slate-900/40 hover:border-slate-500 px-3 py-1.5 flex items-center justify-between text-slate-400 transition">
+                    <span>Exp — Open Expansion Space</span>
+                    <span class="text-[10px] text-slate-500">1U</span>
+                  </button>
+                </div>
+                <!-- U05-U04 (2U) -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U05–04</span>
+                  <button type="button" data-u="U05–U04 (2U)" data-title="Rackmount UPS #1 (Primary Battery Backup)" data-meta="2U Pure Sine Wave UPS • Keeps ER8411, switches & Proxmox safe during outages"
+                          class="rack-unit-btn flex-1 text-left rounded border border-amber-500/45 bg-amber-500/12 hover:border-amber-400 px-3 py-2 flex items-center justify-between transition">
+                    <span class="font-semibold text-amber-200">UPS — Primary Rackmount Battery Backup</span>
+                    <span class="text-[10px] text-amber-400/80">2U</span>
+                  </button>
+                </div>
+                <!-- U03-U01 (3U) -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-right text-[11px] text-slate-500 shrink-0">U03–01</span>
+                  <button type="button" data-u="U03–U01 (3U)" data-title="Secondary UPS / Extended Battery Pack & Base Reserve" data-meta="Bottom 3U heavy battery load placement at rack floor for low center of gravity"
+                          class="rack-unit-btn flex-1 text-left rounded border border-amber-500/40 bg-amber-500/10 hover:border-amber-400 px-3 py-2.5 flex items-center justify-between transition">
+                    <div>
+                      <div class="font-semibold text-amber-200">UPS — Extended Battery Module / Base Reserve</div>
+                      <div class="text-[10px] text-amber-400/75">Rack Floor Load Zone (U03 → U01)</div>
+                    </div>
+                    <span class="text-[10px] text-amber-400/80">3U</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -904,6 +1147,23 @@
         link.addEventListener('click', () => {
           const name = link.getAttribute('data-staged-service') || 'Service';
           showToast(`${name} is staged for Phase 3 hardware deployment`, 'amber');
+        });
+      });
+
+      // 5. Interactive 37U Rack Unit Inspector
+      const inspectorU = document.getElementById('inspector-u');
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorMeta = document.getElementById('inspector-meta');
+      const rackUnitButtons = document.querySelectorAll('.rack-unit-btn');
+
+      rackUnitButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rackUnitButtons.forEach((b) => b.classList.remove('ring-2', 'ring-orange-400/80'));
+          btn.classList.add('ring-2', 'ring-orange-400/80');
+
+          if (inspectorU) inspectorU.textContent = btn.getAttribute('data-u') || '37U';
+          if (inspectorTitle) inspectorTitle.textContent = btn.getAttribute('data-title') || '';
+          if (inspectorMeta) inspectorMeta.textContent = btn.getAttribute('data-meta') || '';
         });
       });
     });

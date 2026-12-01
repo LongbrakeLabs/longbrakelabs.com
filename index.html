@@ -1,152 +1,166 @@
-// Inside pageConfig:
-group: {
-  '🌐 Media & Public Services': [
-    'jellyfin_monitor',
-    'invite_monitor',
-    'requests_monitor',
-  ],
-  '🎮 Game Hosting': [
-    'amp_monitor',
-  ],
-  '🏠 Smart Home, NVR & Ripping': [
-    'haos_monitor',
-    'frigate_monitor',
-    'arm_monitor',
-  ],
-  '🖥️ Storage & Pi 5 Cluster': [
-    'nas_monitor',
-    'pi1_monitor',
-    'pi2_monitor',
-    'pi3_monitor',
-    'pi4_monitor',
-    'pi5_monitor',
-  ],
-},
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LongbrakeLabs — Homelab, Infrastructure & Build Log</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      display: grid; place-items: center; color: var(--accent);
+      font-weight: 800; font-family: monospace; font-size: 1.1rem;
+    }
+    h1 { font-size: 1.45rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 0.5rem 0.95rem;
+      border-radius: 8px; font-size: 0.88rem; font-weight: 500;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--accent); color: #0b0f17; border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+    section { margin-bottom: 2.75rem; }
+    .section-title {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); font-weight: 700; margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem; display: flex;
+      flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      text-decoration: none; color: inherit; transition: 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .card h3 { font-size: 1.05rem; }
+    .symlink { font-family: monospace; font-size: 0.8rem; color: var(--accent); }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .tag {
+      font-size: 0.72rem; font-family: monospace; padding: 0.2rem 0.5rem;
+      border-radius: 6px; border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.live { color: var(--green); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+    .tag.staged { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+    .tracker-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .tracker-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.2rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .tracker-item strong { display: block; font-size: 0.96rem; }
+    .tracker-item span { font-size: 0.85rem; color: var(--muted); }
+    .post {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.35rem; margin-bottom: 1rem;
+    }
+    .post-meta {
+      font-family: monospace; font-size: 0.8rem; color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .post h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .post p { color: var(--muted); font-size: 0.92rem; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+      color: var(--muted); font-size: 0.84rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-mark">LL</div>
+        <div>
+          <h1>LongbrakeLabs</h1>
+          <div class="subtitle">Self-Hosted Infrastructure, 37U Rack Roadmap &amp; Devlog</div>
+        </div>
+      </div>
+      <nav>
+        <a class="btn btn-primary" href="https://status.longbrakelabs.com" target="_blank">Live Status</a>
+        <a class="btn" href="https://github.com/LongbrakeLabs" target="_blank">GitHub</a>
+        <a class="btn" href="mailto:admin@longbrakelabs.com">Contact</a>
+      </nav>
+    </header>
 
-// Inside workerConfig.monitors:
-monitors: [
-  // --- Media & Public Services ---
-  {
-    id: 'jellyfin_monitor',
-    name: 'Jellyfin Media Server',
-    method: 'GET',
-    target: 'https://jellyfin.longbrakelabs.com/health',
-    tooltip: '4K media streaming & hardware transcoding',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'invite_monitor',
-    name: 'Invite Portal',
-    method: 'GET',
-    target: 'https://invite.longbrakelabs.com',
-    tooltip: 'User onboarding & access provisioning',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'requests_monitor',
-    name: 'Media Requests',
-    method: 'GET',
-    target: 'https://requests.longbrakelabs.com',
-    tooltip: 'Automated media request portal',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
+    <section>
+      <div class="section-title">Rack &amp; Service Symlinks</div>
+      <div class="grid">
+        <a class="card" href="https://status.longbrakelabs.com" target="_blank">
+          <div>
+            <div class="card-top">
+              <h3>UptimeFlare Status</h3>
+              <span class="tag live">LIVE</span>
+            </div>
+            <div class="symlink">→ status.longbrakelabs.com</div>
+          </div>
+          <p>Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.</p>
+          <img src="https://status.longbrakelabs.com/api/badge?id=jellyfin_monitor" alt="Status Badge" style="height:20px; width:fit-content;" />
+        </a>
 
-  // --- Game Hosting ---
-  {
-    id: 'amp_monitor',
-    name: 'AMP Game Panel (Minecraft / Steam)',
-    method: 'GET',
-    target: 'https://amp.longbrakelabs.com',
-    tooltip: 'CubeCoders AMP game server instance manager',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
+        <a class="card" href="https://jellyfin.longbrakelabs.com" target="_blank">
+          <div>
+            <div class="card-top">
+              <h3>Jellyfin Media Server</h3>
+              <span class="tag staged">RACK STAGED</span>
+            </div>
+            <div class="symlink">→ jellyfin.longbrakelabs.com</div>
+          </div>
+          <p>Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).</p>
+          <img src="https://status.longbrakelabs.com/api/badge?id=jellyfin_monitor&type=uptime" alt="Jellyfin Uptime" style="height:20px; width:fit-content;" />
+        </a>
 
-  // --- Smart Home, NVR & Ripping ---
-  {
-    id: 'haos_monitor',
-    name: 'Home Assistant OS (HAOS)',
-    method: 'GET',
-    target: 'https://ha.longbrakelabs.com/manifest.json',
-    tooltip: 'Local smart home automation hub',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'frigate_monitor',
-    name: 'Frigate NVR',
-    method: 'GET',
-    target: 'https://frigate.longbrakelabs.com/api/version',
-    tooltip: 'AI object & license plate recognition NVR',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'arm_monitor',
-    name: 'Automatic Ripping Machine (ARM)',
-    method: 'GET',
-    target: 'https://arm.longbrakelabs.com',
-    tooltip: 'Automated Blu-ray & DVD optical media ripping pipeline',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-
-  // --- Storage & Pi 5 Cluster ---
-  {
-    id: 'nas_monitor',
-    name: 'NAS Storage Array',
-    method: 'GET',
-    target: 'https://nas.longbrakelabs.com',
-    tooltip: 'Primary bulk media & backup storage',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'pi1_monitor',
-    name: 'Raspberry Pi 5 — Node 1',
-    method: 'GET',
-    target: 'https://pi1.longbrakelabs.com/health',
-    tooltip: 'Pi 5 PoE Cluster Node 1',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'pi2_monitor',
-    name: 'Raspberry Pi 5 — Node 2',
-    method: 'GET',
-    target: 'https://pi2.longbrakelabs.com/health',
-    tooltip: 'Pi 5 PoE Cluster Node 2',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'pi3_monitor',
-    name: 'Raspberry Pi 5 — Node 3',
-    method: 'GET',
-    target: 'https://pi3.longbrakelabs.com/health',
-    tooltip: 'Pi 5 PoE Cluster Node 3',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'pi4_monitor',
-    name: 'Raspberry Pi 5 — Node 4',
-    method: 'GET',
-    target: 'https://pi4.longbrakelabs.com/health',
-    tooltip: 'Pi 5 PoE Cluster Node 4',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
-    id: 'pi5_monitor',
-    name: 'Raspberry Pi 5 — Node 5',
-    method: 'GET',
-    target: 'https://pi5.longbrakelabs.com/health',
-    tooltip: 'Pi 5 PoE Cluster Node 5',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-],
+        <a class="card" href="https://invite.longbrakelabs.com" target="_blank">
+          <div>
+            <div class="card-top">
+              <h3>Invite Portal</h3>
+              <span class="tag staged">RACK STAGED</span>
+            </div>
+            <div class="symlink">→ invite.longbrakelabs.com</div>
+          </div>
+          <p>Automated user onboarding and access provisioning for friends and family.</p>
+          <img src="https://status.longbrakelabs.com/api/badge?id=invite_monitor" alt="Invite Status

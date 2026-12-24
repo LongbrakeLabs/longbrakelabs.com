@@ -1,7 +1,7 @@
 <!--
 LongbrakeLabs Landing Page & Devlog
 Release: 0.0.03 -Changed Design & Layout
-LastUpdate: 2026-12-01
+LastUpdate: 2026-12-24
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -16,7 +16,10 @@ LastUpdate: 2026-12-01
   <meta property="og:title" content="LongbrakeLabs — Infrastructure &amp; Build Log">
   <meta property="og:description" content="Self-hosted infrastructure, 37U rack roadmap, and engineering devlog.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://longbrakelabs.com">
+  <meta property="og:site_name" content="LongbrakeLabs">
+  <meta property="og:url" content="https://longbrakelabs.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://longbrakelabs.com/">
 
   <style>
     :root {
@@ -56,6 +59,18 @@ LastUpdate: 2026-12-01
       scroll-behavior: smooth;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
     body {
       margin: 0;
       padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1rem, 3vw, 1.5rem) 4.5rem;
@@ -84,6 +99,18 @@ LastUpdate: 2026-12-01
     }
     .skip-link:focus {
       top: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     main, header, footer {
@@ -208,8 +235,10 @@ LastUpdate: 2026-12-01
 
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
+      gap: 0.5rem 1rem;
       margin: 0 0 1.1rem;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border);
@@ -238,7 +267,12 @@ LastUpdate: 2026-12-01
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
-      overflow: hidden;
+      overflow-x: auto;
+    }
+
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     table {
@@ -275,11 +309,27 @@ LastUpdate: 2026-12-01
       background: #141619;
     }
 
+    tbody th[scope="row"] {
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--text);
+      background: transparent;
+    }
+
     /* Endpoint Copy Cell */
     .endpoint-cell {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .endpoint-cell a {
+      overflow-wrap: anywhere;
     }
 
     .copy-btn {
@@ -288,7 +338,9 @@ LastUpdate: 2026-12-01
       border: 1px solid transparent;
       color: var(--muted);
       cursor: pointer;
-      padding: 0.2rem 0.35rem;
+      min-width: 3rem;
+      min-height: 2rem;
+      padding: 0.35rem 0.45rem;
       border-radius: 3px;
       font: 0.72rem/1 var(--font-mono);
       opacity: 0.65;
@@ -435,51 +487,14 @@ LastUpdate: 2026-12-01
       gap: 1rem;
     }
 
-    /* Mobile Responsive Table Stacking */
+    /* Responsive table scrolling */
     @media (max-width: 680px) {
       .table-wrap {
-        background: transparent;
-        border: none;
+        max-width: 100%;
       }
 
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-
-      thead {
-        display: none;
-      }
-
-      tbody tr {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        margin-bottom: 0.85rem;
-        padding: 0.35rem 0;
-      }
-
-      tbody tr:last-child {
-        margin-bottom: 0;
-      }
-
-      td {
-        border-bottom: 1px solid rgba(40, 43, 48, 0.5);
-        padding: 0.55rem 0.9rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-      }
-
-      td:last-child {
-        border-bottom: none;
-      }
-
-      td[data-label]::before {
-        content: attr(data-label);
-        font: 600 0.68rem/1 var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--muted);
+      table {
+        min-width: 42rem;
       }
 
       .copy-btn {
@@ -496,9 +511,9 @@ LastUpdate: 2026-12-01
     <div>
       <div class="brand-eyebrow">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Edge Telemetry Active &middot; ASN / Cloudflare Workers</span>
+        <span>Edge Telemetry Active <span aria-hidden="true">&middot;</span> ASN / Cloudflare Workers</span>
       </div>
-      <h1><span>//</span>LongbrakeLabs</h1>
+      <h1><span aria-hidden="true">//</span>LongbrakeLabs</h1>
       <p>Self-Hosted Infrastructure, 37U Rack Roadmap &amp; Engineering Devlog</p>
     </div>
     <nav aria-label="Primary">
@@ -515,19 +530,20 @@ LastUpdate: 2026-12-01
         <h2 id="sec-services"><span>01</span>Services &amp; Endpoints</h2>
         <span class="section-meta">4 configured</span>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Services and endpoints" tabindex="0">
         <table>
+          <caption class="sr-only">Service endpoints, deployment state, and architecture notes</caption>
           <thead>
             <tr>
-              <th style="width: 24%;">Service</th>
-              <th style="width: 31%;">Endpoint</th>
-              <th style="width: 13%;">State</th>
-              <th>Architecture &amp; Notes</th>
+              <th scope="col" style="width: 24%;">Service</th>
+              <th scope="col" style="width: 31%;">Endpoint</th>
+              <th scope="col" style="width: 13%;">State</th>
+              <th scope="col">Architecture &amp; Notes</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td data-label="Service"><strong>UptimeFlare Status</strong></td>
+              <th scope="row" data-label="Service">UptimeFlare Status</th>
               <td data-label="Endpoint" class="mono">
                 <div class="endpoint-cell">
                   <a href="https://status.longbrakelabs.com" target="_blank" rel="noopener noreferrer">status.longbrakelabs.com</a>
@@ -535,10 +551,10 @@ LastUpdate: 2026-12-01
                 </div>
               </td>
               <td data-label="State"><span class="badge badge-live">LIVE</span></td>
-              <td data-label="Notes">Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.</td>
+              <td data-label="Architecture &amp; Notes">Edge-hosted service telemetry, Cloudflare D1 history, and automated Discord webhook alerts.</td>
             </tr>
             <tr>
-              <td data-label="Service"><strong>Jellyfin Media Server</strong></td>
+              <th scope="row" data-label="Service">Jellyfin Media Server</th>
               <td data-label="Endpoint" class="mono">
                 <div class="endpoint-cell">
                   <a href="https://jellyfin.longbrakelabs.com" target="_blank" rel="noopener noreferrer">jellyfin.longbrakelabs.com</a>
@@ -546,10 +562,10 @@ LastUpdate: 2026-12-01
                 </div>
               </td>
               <td data-label="State"><span class="badge badge-staged">STAGED</span></td>
-              <td data-label="Notes">Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).</td>
+              <td data-label="Architecture &amp; Notes">Hardware-transcoded 4K media library planned for the 4U Proxmox compute node (Intel Arc A380).</td>
             </tr>
             <tr>
-              <td data-label="Service"><strong>Invite Portal</strong></td>
+              <th scope="row" data-label="Service">Invite Portal</th>
               <td data-label="Endpoint" class="mono">
                 <div class="endpoint-cell">
                   <a href="https://invite.longbrakelabs.com" target="_blank" rel="noopener noreferrer">invite.longbrakelabs.com</a>
@@ -557,10 +573,10 @@ LastUpdate: 2026-12-01
                 </div>
               </td>
               <td data-label="State"><span class="badge badge-staged">STAGED</span></td>
-              <td data-label="Notes">Automated user onboarding and access provisioning for friends and family.</td>
+              <td data-label="Architecture &amp; Notes">Automated user onboarding and access provisioning for friends and family.</td>
             </tr>
             <tr>
-              <td data-label="Service"><strong>Media Requests</strong></td>
+              <th scope="row" data-label="Service">Media Requests</th>
               <td data-label="Endpoint" class="mono">
                 <div class="endpoint-cell">
                   <a href="https://requests.longbrakelabs.com" target="_blank" rel="noopener noreferrer">requests.longbrakelabs.com</a>
@@ -568,7 +584,7 @@ LastUpdate: 2026-12-01
                 </div>
               </td>
               <td data-label="State"><span class="badge badge-staged">STAGED</span></td>
-              <td data-label="Notes">Self-service media request portal tied into automated library indexing workflows.</td>
+              <td data-label="Architecture &amp; Notes">Self-service media request portal tied into automated library indexing workflows.</td>
             </tr>
           </tbody>
         </table>
@@ -581,43 +597,44 @@ LastUpdate: 2026-12-01
         <h2 id="sec-roadmap"><span>02</span>Build Schedule / Roadmap</h2>
         <span class="section-meta">25% complete</span>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Build schedule roadmap" tabindex="0">
         <table>
+          <caption class="sr-only">Build phases, deliverables, and status</caption>
           <thead>
             <tr>
-              <th style="width: 6.5rem;">Phase</th>
-              <th>Scope &amp; Deliverables</th>
-              <th style="width: 8rem;">State</th>
+              <th scope="col" style="width: 6.5rem;">Phase</th>
+              <th scope="col">Scope &amp; Deliverables</th>
+              <th scope="col" style="width: 8rem;">State</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td data-label="Phase" class="mono">Phase 0</td>
-              <td data-label="Scope">
+              <th scope="row" data-label="Phase" class="mono">Phase 0</th>
+              <td data-label="Scope &amp; Deliverables">
                 <strong>Domain, Cloudflare Edge WAF &amp; Status Telemetry</strong>
                 <span class="desc-muted">Registered <code>longbrakelabs.com</code>, deployed UptimeFlare + Discord alerts, locked down <code>/api/*</code> with WAF &amp; rate limiting.</span>
               </td>
               <td data-label="State"><span class="badge badge-live">COMPLETE</span></td>
             </tr>
             <tr>
-              <td data-label="Phase" class="mono">Phase 1</td>
-              <td data-label="Scope">
+              <th scope="row" data-label="Phase" class="mono">Phase 1</th>
+              <td data-label="Scope &amp; Deliverables">
                 <strong>Structured Cabling &amp; 5 Gbps Fiber Drop</strong>
                 <span class="desc-muted">Crawlspace Cat6 trunks with J-hooks, directional labeling, and PVC conduit drop for symmetrical NKTelco fiber.</span>
               </td>
               <td data-label="State"><span class="badge badge-next">NEXT UP</span></td>
             </tr>
             <tr>
-              <td data-label="Phase" class="mono">Phase 2</td>
-              <td data-label="Scope">
+              <th scope="row" data-label="Phase" class="mono">Phase 2</th>
+              <td data-label="Scope &amp; Deliverables">
                 <strong>Core Switching &amp; Omada Multi-VLAN Fabric</strong>
                 <span class="desc-muted">37U rack assembly, TP-Link ER8411 10G router, OC300 controller, SG3428X-M2 2.5G/10G switch, and PPSK Wi-Fi isolation.</span>
               </td>
               <td data-label="State"><span class="badge badge-planned">PLANNED</span></td>
             </tr>
             <tr>
-              <td data-label="Phase" class="mono">Phase 3</td>
-              <td data-label="Scope">
+              <th scope="row" data-label="Phase" class="mono">Phase 3</th>
+              <td data-label="Scope &amp; Deliverables">
                 <strong>4U Proxmox Node, Pi 5 Cluster &amp; Co-Lo Bay</strong>
                 <span class="desc-muted">Core Ultra 7 265K virtualization host, 5-node PoE Raspberry Pi 5 cluster, Home Assistant Green, and 4U co-location slot.</span>
               </td>
@@ -639,7 +656,7 @@ LastUpdate: 2026-12-01
         <article>
           <div class="post-meta">
             <time datetime="2026-12-01">2026-12-01</time>
-            <span>&middot;</span>
+            <span aria-hidden="true">&middot;</span>
             <span class="post-tag">Infrastructure &amp; Edge Security</span>
           </div>
           <h3>Status Page, Discord Webhook Pipeline &amp; Cloudflare WAF Live</h3>
@@ -649,7 +666,7 @@ LastUpdate: 2026-12-01
         <article>
           <div class="post-meta">
             <time datetime="2026-11-30">2026-11-30</time>
-            <span>&middot;</span>
+            <span aria-hidden="true">&middot;</span>
             <span class="post-tag">Architecture</span>
           </div>
           <h3>37U Rack &amp; Multi-VLAN Network Blueprint Finalized</h3>
@@ -663,35 +680,41 @@ LastUpdate: 2026-12-01
     <span>&copy; 2026 LongbrakeLabs</span>
     <div class="footer-meta">
       <span>Hosted on Cloudflare Workers</span>
-      <span>&middot;</span>
+      <span aria-hidden="true">&middot;</span>
       <span>rev <code>2026.12.01</code></span>
     </div>
   </footer>
 
   <!-- Screen-reader live region for clipboard notifications -->
-  <div id="sr-announce" class="skip-link" aria-live="polite"></div>
+  <div id="sr-announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     // Tactile clipboard copy for service endpoints
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
+        const text = btn.dataset.copy;
         if (!text) return;
 
+        const original = btn.textContent;
+        const announce = document.getElementById('sr-announce');
         try {
+          if (!navigator.clipboard?.writeText) {
+            throw new Error('Clipboard API unavailable');
+          }
           await navigator.clipboard.writeText(text);
-          const original = btn.textContent;
           btn.textContent = 'copied';
           btn.setAttribute('data-copied', 'true');
-          document.getElementById('sr-announce').textContent = `Copied ${text} to clipboard`;
-
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.removeAttribute('data-copied');
-          }, 1600);
+          announce.textContent = `Copied ${text} to clipboard.`;
         } catch {
-          btn.textContent = 'error';
+          btn.textContent = 'copy failed';
+          btn.removeAttribute('data-copied');
+          announce.textContent = `Could not copy ${text} to the clipboard.`;
         }
+
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.removeAttribute('data-copied');
+        }, 1600);
       });
     });
   </script>
